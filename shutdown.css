@@ -1,0 +1,159 @@
+/* --- ベース設定：非常事態モード --- */
+.shutdown-body {
+    background-color: #1a0000; /* 深い赤黒 */
+    color: #ff4d4d; /* 警告の赤 */
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* 画面全体が赤く明滅する演出 */
+.emergency-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle, rgba(255, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.4) 100%);
+    pointer-events: none;
+    z-index: 5;
+    animation: alarm-pulse 2s infinite;
+}
+
+@keyframes alarm-pulse {
+    0% { opacity: 0.3; }
+    50% { opacity: 1; }
+    100% { opacity: 0.3; }
+}
+
+/* --- コンテナ：警告ボックス --- */
+.shutdown-container {
+    width: 90%;
+    max-width: 600px;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #ff4d4d;
+    box-shadow: 0 0 30px rgba(255, 77, 77, 0.2);
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+/* 警告アイコン */
+.alert-icon {
+    font-size: 4rem;
+    margin-bottom: 10px;
+    animation: flash 0.5s infinite;
+}
+
+@keyframes flash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.shutdown-header h1 {
+    font-size: 1.8rem;
+    letter-spacing: 4px;
+    margin: 0;
+}
+
+.warning-sub {
+    font-size: 0.8rem;
+    color: #ff9999;
+    margin-top: 10px;
+}
+
+/* --- 入力エリア --- */
+.auth-box {
+    margin-top: 40px;
+}
+
+.instruction {
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    color: #888;
+}
+
+#shutdownCode {
+    width: 100%;
+    background: #000;
+    border: 1px solid #ff4d4d;
+    padding: 15px;
+    color: #fff;
+    font-size: 1.2rem;
+    text-align: center;
+    margin-bottom: 20px;
+    outline: none;
+    text-transform: uppercase;
+}
+
+#executeBtn {
+    background: #ff4d4d;
+    color: #000;
+    border: none;
+    padding: 15px 30px;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: all 0.2s;
+}
+
+#executeBtn:hover {
+    background: #fff;
+}
+
+#executeBtn:disabled {
+    background: #333;
+    color: #666;
+    cursor: not-allowed;
+}
+
+/* --- ステータスログ：ターミナル風 --- */
+.status-log {
+    margin-top: 30px;
+    height: 120px;
+    background: #000;
+    border: 1px solid #222;
+    padding: 10px;
+    font-size: 0.8rem;
+    text-align: left;
+    overflow-y: auto;
+    color: #aaa;
+}
+
+.status-log p { margin: 5px 0; }
+.error { color: #ff0000; font-weight: bold; }
+.success { color: #00ff00; font-weight: bold; }
+
+/* --- 強制終了時のオーバーレイ（真っ暗になる） --- */
+.collapse-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #000;
+    z-index: 1000;
+    display: none; /* JSで表示 */
+    justify-content: center;
+    align-items: center;
+}
+
+.collapse-text {
+    color: #fff;
+    font-size: 1.2rem;
+    letter-spacing: 5px;
+}
+
+/* 失敗時のグリッチ揺れ演出 */
+.glitch-shake {
+    animation: glitch-shake-anim 0.2s infinite;
+}
+
+@keyframes glitch-shake-anim {
+    0% { transform: translate(0); }
+    25% { transform: translate(5px, -5px); filter: hue-rotate(90deg); }
+    50% { transform: translate(-5px, 5px); }
+    75% { transform: translate(5px, 5px); filter: hue-rotate(-90deg); }
+    100% { transform: translate(0); }
+}

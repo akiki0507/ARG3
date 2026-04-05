@@ -1,0 +1,161 @@
+/* --- ベース設定 --- */
+.gate-body {
+    background-color: #05070a; /* 非常に深いネイビー */
+    color: #e0e0e0;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* --- コンテナ --- */
+.auth-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+/* --- ヘッダー --- */
+.auth-header {
+    margin-bottom: 40px;
+}
+
+.system-id {
+    font-size: 0.7rem;
+    color: #555;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.auth-header h1 {
+    font-size: 1.5rem;
+    letter-spacing: 5px;
+    margin: 0;
+    color: #fff;
+}
+
+.status-text {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 10px;
+}
+
+/* --- 入力エリア --- */
+.auth-form-area {
+    margin-bottom: 40px;
+}
+
+.input-wrapper {
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+#passkey {
+    width: 100%;
+    box-sizing: border-box;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #333;
+    padding: 15px;
+    color: #00ff41; /* 成功を予感させる緑 */
+    font-size: 1.2rem;
+    text-align: center;
+    outline: none;
+    letter-spacing: 10px;
+    transition: border-color 0.3s;
+}
+
+#passkey:focus {
+    border-bottom-color: #00ff41;
+}
+
+/* スキャンライン（入力欄を上下する光） */
+.scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: rgba(0, 255, 65, 0.2);
+    box-shadow: 0 0 10px #00ff41;
+    pointer-events: none;
+    animation: scan 3s linear infinite;
+}
+
+@keyframes scan {
+    0% { top: 0%; opacity: 0; }
+    50% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
+
+/* 実行ボタン */
+.submit-btn {
+    background: transparent;
+    border: 1px solid #00ff41;
+    color: #00ff41;
+    padding: 10px 40px;
+    font-family: inherit;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: all 0.3s;
+}
+
+.submit-btn:hover {
+    background: rgba(0, 255, 65, 0.1);
+    box-shadow: 0 0 15px rgba(0, 255, 65, 0.3);
+}
+
+/* --- エラー表示 --- */
+.error-message {
+    height: 20px;
+    font-size: 0.8rem;
+    margin-top: 20px;
+}
+
+/* 認証失敗時の画面揺れアニメーション */
+.shake {
+    animation: shake-anim 0.4s;
+}
+
+@keyframes shake-anim {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-10px); }
+    40%, 80% { transform: translateX(10px); }
+}
+
+/* --- フッター --- */
+.auth-footer {
+    margin-top: 60px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 20px;
+}
+
+.warning-box {
+    font-size: 0.7rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+#user-ip {
+    color: #999;
+}
+
+.return-link {
+    font-size: 0.75rem;
+    color: #444;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.return-link:hover {
+    color: #888;
+}

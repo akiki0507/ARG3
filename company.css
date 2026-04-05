@@ -1,0 +1,127 @@
+/* --- 会社紹介ヘッダー --- */
+
+.company-header {
+    text-align: center;
+    padding: 80px 0 40px;
+}
+
+.company-header h2 {
+    font-size: 2.5rem;
+    color: #1a237e; /* 深い紺色：信頼感と冷たさ */
+    letter-spacing: 0.15em;
+    margin-bottom: 10px;
+}
+
+.company-header p {
+    color: #546e7a;
+    font-size: 1.1rem;
+}
+
+/* --- 会社概要テーブル --- */
+
+.company-info {
+    margin-bottom: 80px;
+}
+
+.info-table {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background-color: #ffffff;
+}
+
+.info-table th, .info-table td {
+    padding: 20px;
+    border-bottom: 1px solid #eceff1;
+    text-align: left;
+}
+
+.info-table th {
+    width: 30%;
+    color: #455a64;
+    background-color: #f8f9fb;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.info-table td {
+    color: #263238;
+    line-height: 1.8;
+    font-size: 0.95rem;
+}
+
+/* --- 代表メッセージ（CEO Message） --- */
+
+.ceo-message {
+    padding-bottom: 120px;
+}
+
+.message-card {
+    max-width: 700px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 50px;
+    border-radius: 2px; /* あえて丸みを抑えて硬い印象に */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+    border-top: 5px solid #1a237e;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ARG演出：背景にうっすらと流れる「走査線」のようなノイズ */
+.message-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.02) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.01), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.01));
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+}
+
+.message-card h3 {
+    font-size: 1.6rem;
+    color: #1a237e;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.ceo-text p {
+    margin-bottom: 20px;
+    font-size: 1rem;
+    color: #37474f;
+    line-height: 2;
+}
+
+/* 代表の署名部分 */
+.ceo-signature {
+    margin-top: 50px;
+    text-align: right;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.ceo-signature .name {
+    font-size: 1.8rem;
+    font-family: "Times New Roman", "YuMincho", "Hiragino Mincho ProN", serif;
+    font-weight: bold;
+    color: #000;
+    display: block;
+    margin-top: 10px;
+    letter-spacing: 0.2em;
+}
+
+/* --- ARGポイント：九条 零の文字にだけかかる「微かな干渉」 --- */
+.ceo-signature .name:hover {
+    color: #1a237e;
+    text-shadow: 0 0 1px rgba(26,35,126,0.5);
+    transition: all 0.3s ease;
+}
+
+/* 会社情報の「意識データの最適化」などの箇所に使える強調 */
+strong {
+    color: #1a237e;
+    font-weight: bold;
+}

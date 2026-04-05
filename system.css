@@ -1,0 +1,136 @@
+/* --- ガイドセクションの基本設定 --- */
+
+.system-intro {
+    text-align: center;
+    padding: 60px 0 30px;
+}
+
+.system-intro h2 {
+    font-size: 2.2rem;
+    color: #558b2f;
+    letter-spacing: 0.1em;
+}
+
+/* --- ステップカードのレイアウト --- */
+
+.step-guide {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin-bottom: 80px;
+}
+
+.step-card {
+    display: flex;
+    align-items: flex-start;
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 4px 0 #e0e0e0; /* 浮かせずに沈ませるような影 */
+    border: 1px solid #f0f0f0;
+}
+
+/* ステップ番号の装飾（ここが微かな違和感ポイント） */
+.step-num {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #e8f5e9; /* 背景に溶け込むような薄い緑 */
+    line-height: 1;
+    margin-right: 30px;
+    font-family: 'Courier New', Courier, monospace; /* 機械的な等幅フォント */
+    position: relative;
+    user-select: none;
+}
+
+/* ステップ番号がたまに「明滅」する演出 */
+.step-num::after {
+    content: attr(data-num);
+    position: absolute;
+    top: 0; left: 0;
+    color: var(--primary-color);
+    opacity: 0.1;
+    animation: pulse-num 8s infinite;
+}
+
+@keyframes pulse-num {
+    0%, 90%, 100% { opacity: 0.1; }
+    92% { opacity: 0.5; filter: blur(2px); }
+    94% { opacity: 0.1; }
+}
+
+.step-content h3 {
+    margin: 0 0 15px 0;
+    color: var(--text-color);
+    font-size: 1.5rem;
+    border-bottom: 2px solid var(--primary-color);
+    display: inline-block;
+}
+
+.step-content p {
+    font-size: 0.95rem;
+    color: #5d4037;
+    line-height: 1.8;
+}
+
+/* --- 注意事項セクション（警告ではなく「お願い」に見せる） --- */
+
+.important-notes {
+    background-color: #fff9f0; /* 警告色ではなく、目に優しいクリーム色 */
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 100px;
+    border: 1px solid #ffe0b2;
+}
+
+.notes-inner h3 {
+    color: #e65100;
+    font-size: 1.1rem;
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+}
+
+.notes-inner h3::before {
+    content: "!";
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background: #e65100;
+    color: #fff;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 20px;
+    margin-right: 10px;
+    font-size: 0.8rem;
+}
+
+.notes-inner ul {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0 0;
+}
+
+.notes-inner li {
+    font-size: 0.85rem;
+    color: #8d6e63;
+    padding-left: 1.5em;
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.notes-inner li::before {
+    content: "・";
+    position: absolute;
+    left: 0;
+    color: #e65100;
+}
+
+/* --- 隠し要素：特定の条件下で見えるグリッチ効果 --- */
+/* 実際にはJavaScriptでクラスを付与することを想定していますが、
+   CSSだけでも「特定の文字だけが震える」などの演出に使えます。
+*/
+.system-critical {
+    color: #000;
+    font-weight: bold;
+    text-shadow: 1px 0 0 red, -1px 0 0 blue; /* 色収差のような演出 */
+}

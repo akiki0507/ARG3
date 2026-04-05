@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSP-INTERNAL-SYSTEM / Terminal_v4.0.1</title>
+    <link rel="stylesheet" href="hidden.css">
+</head>
+<body class="terminal-body">
+
+    <div class="crt-overlay"></div>
+
+    <header class="terminal-header">
+        <div class="system-status">
+            <span class="status-indicator"></span> SESSION: ADMIN_REI_KUJO
+        </div>
+        <div class="timestamp" id="current-time">2026.04.06 03:44:53</div>
+    </header>
+
+    <main class="terminal-content">
+        <section class="access-granted">
+            <h1 class="glitch-text" data-text="ACCESS GRANTED">ACCESS GRANTED</h1>
+            <p class="warning-text">極秘：閲覧権限 S-01 以上限定</p>
+        </section>
+
+        <nav class="internal-nav">
+            <ul>
+                <li>[1] <a href="#status">Project "Sunny Side" 全体状況</a></li>
+                <li>[2] <a href="#subjects">被験者同期ログ</a></li>
+                <li>[3] <a href="#memo">九条零：個人メモ</a></li>
+                <li>[4] <a href="index.html">ログアウト（表層へ戻る）</a></li>
+            </ul>
+        </nav>
+
+        <hr class="divider">
+
+        <section id="status" class="data-section">
+            <h2>> Project "Sunny Side" Status</h2>
+            <div class="data-grid">
+                <div class="data-item">
+                    <span class="label">総収容数:</span>
+                    <span class="value">1,402 units</span>
+                </div>
+                <div class="data-item">
+                    <span class="label">平均同期率:</span>
+                    <span class="value highlight">92.4%</span>
+                </div>
+                <div class="data-item">
+                    <span class="label">帰宅願望指数:</span>
+                    <span class="value danger">0.03% (STABLE)</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="subjects" class="data-section">
+            <h2>> Subject Logs</h2>
+            <div class="log-window">
+                <p class="log-entry">[ERROR] Subject #309: 反応消失。意識データの回収に失敗。肉体側の廃棄を推奨。</p>
+                <p class="log-entry">[INFO] Subject #404: 島内キャラクター「ミミ」との深い同調を確認。観測を継続。</p>
+                <p class="log-entry">[WARN] Subject #112: 境界線の「綻び」を視認した可能性あり。記憶の再フォーマットを実行。成功。</p>
+            </div>
+        </section>
+
+        <section id="memo" class="data-section">
+            <h2>> Rei Kujo's Note: "The Perfect Sanctuary"</h2>
+            <div class="memo-box">
+                <p>誰もが外の世界の痛みに耐えられないと言いながら、いざ出口を塞げば恐怖を感じる。滑稽な矛盾だ。</p>
+                <p>我々の仕事は、彼らの「逃げたい」という願望を「ここにいたい」という幸福に変換することだ。農園で野菜を育てるように、彼らの意識もまた、この美しい循環の一部として管理されなければならない。</p>
+                <p>あそびかたを教える必要はない。一度入れば、二度と思い出すことはないのだから。</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="terminal-footer">
+        <p>CAUTION: Unauthorized access to this directory is a federal crime.</p>
+        <p>ALL ACTIVITIES ARE BEING LOGGED.</p>
+    </footer>
+
+    <script>
+        // 時計をリアルタイムで動かす（没入感アップ）
+        function updateClock() {
+            const now = new Date();
+            const timeStr = now.getFullYear() + '.' + 
+                            String(now.getMonth() + 1).padStart(2, '0') + '.' + 
+                            String(now.getDate()).padStart(2, '0') + ' ' + 
+                            String(now.getHours()).padStart(2, '0') + ':' + 
+                            String(now.getMinutes()).padStart(2, '0') + ':' + 
+                            String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('current-time').textContent = timeStr;
+        }
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>
